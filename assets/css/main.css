@@ -731,32 +731,35 @@ section,
 }
 
 @media (min-width: 1200px) {
+  .hero:before {
+    position: absolute;
+    content: "";
+    background: #D0D3D4;
+    width: 40%;
+    inset: 0;
+    z-index: 2;
+  }
   .hero:after {
     position: absolute;
     content: "";
-    width: 44%;
-    background-image: linear-gradient(180deg, color-mix(in srgb, var(--background-color), transparent 15%), color-mix(in srgb, var(--background-color), transparent 15%) 100%), linear-gradient(180deg, rgb(0, 0, 0), rgb(0, 0, 0) 100%);
+    background: rgba(255,255,255,0.4);
+    width: 60%;
+    right: 0;
     top: 0;
     bottom: 0;
     z-index: 2;
   }
 }
 
-.hero:before {
-  position: absolute;
-  content: "";
-  background: color-mix(in srgb, var(--background-color), transparent 40%);
-  inset: 0;
-  z-index: 2;
-}
-
 .hero img {
   position: absolute;
-  inset: 0;
-  display: block;
+  left: 0;
+  top: 0;
+  bottom: 0;
   width: 100%;
-  height: 100%;
+  display: block;
   object-fit: cover;
+  transform: scaleX(-1);
   z-index: 1;
 }
 
