@@ -154,6 +154,20 @@ h6 {
 
 .header .logo {
   line-height: 1;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.header .navmenu {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.header > div {
+  position: relative;
+  justify-content: flex-end !important;
 }
 
 .header .logo img {
@@ -728,26 +742,39 @@ section,
   padding: 120px 0 60px;
   display: flex;
   align-items: center;
+  background-size: cover;
+  background-position: center;
+  overflow: visible;
+}
+
+.hero > img {
+  position: absolute;
+  z-index: 1;
 }
 
 @media (min-width: 1200px) {
-  .hero:before {
-    position: absolute;
-    content: "";
-    background: #D0D3D4;
-    width: 40%;
-    inset: 0;
-    z-index: 2;
+  .hero {
+    background-image: linear-gradient(90deg, #0077BE 0%, rgba(0,119,190,0.7) 40%, transparent 80%), url('../img/factory-1.jpg');
+    background-size: cover;
+    background-position: center;
   }
+  
+  .hero img {
+    display: none;
+  }
+  
+  .hero:before,
   .hero:after {
+    display: none;
+  }
+  
+  .hero .hero-content {
     position: absolute;
-    content: "";
-    background: rgba(255,255,255,0.4);
-    width: 60%;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    z-index: 2;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin-left: -400px;
+    margin-top: 50px;
   }
 }
 
@@ -759,14 +786,141 @@ section,
   width: 100%;
   display: block;
   object-fit: cover;
-  transform: scaleX(-1);
   z-index: 1;
+}
+
+.hero .hero-title,
+.hero blockquote p,
+.hero .btn-get-started {
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    background-image: linear-gradient(135deg, rgba(0,119,190,0.9) 0%, rgba(0,119,190,0.7) 100%), url('../img/factory-1.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  
+  .hero img {
+    display: none;
+  }
+  
+  .hero:before,
+  .hero:after {
+    display: none;
+  }
+  
+  .hero .container {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 10px;
+    margin: 0 15px;
+  }
+  
+  .hero h1.hero-title {
+    color: #0077BE !important;
+  }
+  
+  .hero blockquote p {
+    color: #333 !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero {
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%), url('../img/factory-1.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+  
+  .hero:before,
+  .hero:after {
+    display: none;
+  }
+  
+  .hero img {
+    display: none;
+  }
+  
+  .hero .container {
+    background: rgba(255,255,255,0.85);
+    padding: 40px;
+    border-radius: 10px;
+    margin: 0 20px;
+    max-width: 500px;
+  }
 }
 
 .hero .container,
 .hero .container-fluid {
   z-index: 3;
   position: relative;
+}
+
+.hero .hero-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero .hero-content > .container {
+  position: absolute;
+  left: 12%;
+  top: 40%;
+  z-index: 100;
+}
+
+@media (max-width: 1400px) {
+  .hero .hero-content > .container {
+    left: 10%;
+    top: 38%;
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero .hero-content > .container {
+    left: 8%;
+    top: 35%;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero .hero-content > .container {
+    left: 5%;
+    top: 30%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero .hero-container {
+    margin-top: 0 !important;
+    margin-left: 15px !important;
+    padding: 15px !important;
+    width: 90% !important;
+  }
+  
+  .hero .hero-title span:first-child {
+    font-size: 2rem !important;
+  }
+  
+  .hero .hero-title span:last-child {
+    font-size: 1rem !important;
+  }
+  
+  .hero blockquote p {
+    font-size: 0.85rem !important;
+    margin-bottom: 10px;
+  }
+  
+  .hero .btn-get-started {
+    font-size: 0.9rem !important;
+    padding: 8px 15px !important;
+  }
 }
 
 .hero h1 {
